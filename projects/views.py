@@ -17,12 +17,12 @@ class ProjectListCreateView(generics.ListCreateAPIView):
         return [permissions.IsAuthenticated()]
 
     def get_queryset(self):
-        return Project.objects.all()
+        return Project.objects.select_related('owner')
 
     def perform_create(self, serializer):
         serializer.save(owner=self.request.user)
 
 class ProjectDetailView(generics.RetrieveUpdateDestroyAPIView):
-    queryset = Project.objects.all()
+    queryset = Project.objects.select_related('owner')
     serializer_class = ProjectSerializer
     permission_classes = [IsOwnerOrReadOnly]
