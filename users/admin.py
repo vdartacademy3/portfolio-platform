@@ -7,5 +7,12 @@ User = get_user_model()
 @admin.register(User)
 class CustomUserAdmin(UserAdmin):
     fieldsets = UserAdmin.fieldsets + (
-        ('Additional Info', {'fields': ('bio', 'profile_picture')}),
+        ('Portfolio Profile', {
+            'fields': (
+                'headline', 'bio', 'profile_picture', 'phone_number', 'date_of_birth',
+                'gender', 'address', 'city', 'state', 'country', 'linkedin_url',
+                'github_url', 'portfolio_url', 'resume', 'theme', 'visitor_count',
+            )
+        }),
     )
+    list_display = ['username', 'email', 'headline', 'is_staff', 'visitor_count']

@@ -1,7 +1,39 @@
 from django.urls import path
-from .views import ProjectListCreateView, ProjectDetailView
+from .views import (
+    AchievementDetailView,
+    AchievementListCreateView,
+    CertificationDetailView,
+    CertificationListCreateView,
+    ContactPortfolioOwnerView,
+    DashboardView,
+    EducationDetailView,
+    EducationListCreateView,
+    InternshipDetailView,
+    InternshipListCreateView,
+    ProjectDetailView,
+    ProjectListCreateView,
+    PublicPortfolioListView,
+    PublicPortfolioView,
+    SkillDetailView,
+    SkillListCreateView,
+)
 
 urlpatterns = [
+    path('dashboard/', DashboardView.as_view(), name='dashboard'),
+    path('portfolios/', PublicPortfolioListView.as_view(), name='public-portfolio-list'),
+    path('portfolio/', PublicPortfolioView.as_view(), name='public-portfolio-default'),
+    path('portfolio/<str:username>/', PublicPortfolioView.as_view(), name='public-portfolio'),
+    path('portfolio/<str:username>/contact/', ContactPortfolioOwnerView.as_view(), name='portfolio-contact'),
     path('projects/', ProjectListCreateView.as_view(), name='project-list'),
     path('projects/<int:pk>/', ProjectDetailView.as_view(), name='project-detail'),
+    path('skills/', SkillListCreateView.as_view(), name='skill-list'),
+    path('skills/<int:pk>/', SkillDetailView.as_view(), name='skill-detail'),
+    path('education/', EducationListCreateView.as_view(), name='education-list'),
+    path('education/<int:pk>/', EducationDetailView.as_view(), name='education-detail'),
+    path('certifications/', CertificationListCreateView.as_view(), name='certification-list'),
+    path('certifications/<int:pk>/', CertificationDetailView.as_view(), name='certification-detail'),
+    path('internships/', InternshipListCreateView.as_view(), name='internship-list'),
+    path('internships/<int:pk>/', InternshipDetailView.as_view(), name='internship-detail'),
+    path('achievements/', AchievementListCreateView.as_view(), name='achievement-list'),
+    path('achievements/<int:pk>/', AchievementDetailView.as_view(), name='achievement-detail'),
 ]
